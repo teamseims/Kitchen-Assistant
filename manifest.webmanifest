@@ -1,0 +1,17 @@
+{
+  "name": "Køkkenassistent",
+  "short_name": "Køkken",
+  "description": "Ingredienser, trin for trin med tider, alarmer og overblik over menuens retter.",
+  "lang": "da",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e7e3da",
+  "theme_color": "#e7e3da",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

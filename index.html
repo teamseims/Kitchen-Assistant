@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Køkkenassistent</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Køkkenassistent til iPad: ingredienser, trin for trin med tider, alarmer og overblik over menuens retter.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Køkken">
+<meta name="theme-color" content="#e7e3da" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header id="bar">
+    <div class="bar-title">
+      <h1 id="menuTitle">Køkkenassistent</h1>
+      <span id="exampleTag" class="tag" hidden>Eksempel</span>
+    </div>
+    <button id="serveBtn" class="chip" data-act="serve" type="button"></button>
+    <div class="bar-actions">
+      <button id="soundBtn" class="btn warn" data-act="sound" type="button">Aktivér lyd</button>
+      <button class="btn" data-act="import" type="button">Importér</button>
+      <button id="editBtn" class="btn" data-act="edit" type="button">Rediger</button>
+      <button class="btn icon" data-act="settings" type="button" aria-label="Indstillinger"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+    </div>
+  </header>
+
+  <section id="ing" class="pane" aria-label="Ingredienser">
+    <div class="pane-head">
+      <h2>Ingredienser</h2>
+      <div class="seg" role="group" aria-label="Vis">
+        <button type="button" data-act="filter" data-filter="alle" class="on">Alle</button>
+        <button type="button" data-act="filter" data-filter="mangler">Ikke købt</button>
+      </div>
+    </div>
+    <div class="colhead"><span>Brugt</span><span id="copyList"></span><span>Købt</span></div>
+    <div id="ingList" class="scroll"></div>
+  </section>
+
+  <section id="steps" class="pane" aria-label="Trin for trin">
+    <nav id="tabs" class="tabs" aria-label="Retter"></nav>
+    <div class="pane-head sub"><h2>Trin for trin</h2><span class="muted">Varighed</span></div>
+    <div id="stepList" class="scroll"></div>
+  </section>
+
+  <section id="clock" class="pane" aria-label="Ur">
+    <div class="lcd">
+      <div class="lcd-top"><span id="lcdDate"></span><span id="lcdAlm">ALARM</span></div>
+      <div id="lcdDigits"></div>
+    </div>
+    <div id="serveInfo"></div>
+  </section>
+
+  <section id="alarms" class="pane" aria-label="Alarmer">
+    <div class="pane-head">
+      <h2>Alarmer</h2>
+      <button class="btn small" data-act="addAlarm" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Ny</button>
+    </div>
+    <div id="alarmList" class="scroll"></div>
+  </section>
+
+  <section id="dishes" class="pane" aria-label="Retter">
+    <div class="pane-head"><h2>Retter</h2></div>
+    <div id="dishList" class="scroll"></div>
+  </section>
+</div>
+
+<div id="ringBanner" hidden></div>
+<div id="toasts" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
