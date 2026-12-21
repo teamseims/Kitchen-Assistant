@@ -204,16 +204,19 @@ function renderSteps() {
   if (!items.length) {
     html += `<p class="empty">${dish ? 'Ingen trin endnu.' : 'Ingen trin endnu. Importér en opskrift, eller tryk på Rediger og tilføj en ret.'}</p>`;
   }
+  // One block per day, so a day's sticky heading leaves with its last step.
   let lastDay = null;
   for (const { step, dish: d } of items) {
     const start = new Date(sd.getTime() + step.offset * 60000);
     const diff = dayDiff(start, sd);
     if (diff !== lastDay) {
-      html += `<div class="dayhead">${esc(longDateLabel(start))} · ${diff ? esc(dayWord(diff)) : 'serveringsdag'}</div>`;
+      if (lastDay !== null) html += '</div>';
+      html += `<div class="dayblock"><div class="dayhead">${esc(longDateLabel(start))} · ${diff ? esc(dayWord(diff)) : 'serveringsdag'}</div>`;
       lastDay = diff;
     }
     html += stepRow(step, d, start, !dish);
   }
+  if (lastDay !== null) html += '</div>';
   if (dish && ui.edit) html += `<button type="button" class="addrow" data-act="addStep" data-dish="${dish.id}">${I.plus}Trin</button>`;
   box.innerHTML = html;
 }
