@@ -76,6 +76,7 @@ Anthropic charges per use, by the amount of text read and written, and the price
 - The import service is a Supabase Edge Function in `supabase/functions/recipe-import`. Deploy it with `supabase functions deploy recipe-import --no-verify-jwt`. Its address is in `js/config.js`.
 - `sw.js` caches the app for offline use. Add new files to its list and change `VERSION` when files are added or renamed.
 - The look is `css/kogebog.css`, a layer on top of the layout in `css/app.css`. Without its line in `index.html` the app has its earlier plain look, with an LCD clock.
+- Its scroll bars are drawn on computers only. Safari on iPad keeps the system's own scroll indicator, which a page can only recolour (from iPadOS 26.2) or hide.
 
 | Path | Contents |
 | --- | --- |
