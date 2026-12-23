@@ -35,6 +35,7 @@
 }
 
 * { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; }
 body {
   background: var(--bg);
@@ -112,6 +113,7 @@ h1, h2, h3, p { margin: 0; }
 .pane-head h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
 .pane-head.sub { padding-top: 6px; padding-bottom: 4px; }
 .pane-head.sub h2 { font-size: 15px; color: var(--muted); font-weight: 600; }
+.pane-head .next-step { margin-right: auto; }
 .scroll {
   position: relative;
   flex: 1;
@@ -334,6 +336,9 @@ h1, h2, h3, p { margin: 0; }
 .step.st-late .st-time b, .step.st-late .st-time small { color: var(--accent); }
 .step.st-next .st-time small { color: var(--ink); }
 .step.edit { grid-template-columns: minmax(0, 1fr); border-left-color: var(--c); gap: 6px; }
+/* The step that "Næste trin" scrolled to lights up briefly */
+.step.flash { animation: flash 1.8s ease-out; }
+@keyframes flash { from { background-color: var(--now); } }
 .se-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .se-top select, .se-top input, .step.edit textarea, .dish-edit input {
   font-size: 16px;

@@ -76,6 +76,7 @@ body {
 .pane-head.sub { border-bottom: 3px double rgba(163, 39, 27, 0.4); margin: 0 14px; padding: 10px 4px 6px; }
 .pane-head.sub h2 { font-size: 14px; color: var(--accent); font-weight: 600; }
 .pane-head.sub .muted { font-style: italic; }
+.next-step { font-style: italic; color: var(--accent); }
 .muted { font-size: 15px; }
 .empty { font-style: italic; font-size: 17px; }
 

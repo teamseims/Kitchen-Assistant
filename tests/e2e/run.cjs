@@ -81,6 +81,7 @@ async function main() {
     await open.click();
   }
   assert.equal(await page.$$eval('#stepList .step.is-done', (e) => e.length), 7);
+  assert.ok(await page.isHidden('#nextStepBtn'), 'no Næste trin button when every step is crossed out');
   const dishNames = await page.$$eval('#dishList .dish .dname', (els) => els.map((e) => e.firstChild.textContent.trim()));
   assert.equal(dishNames.at(-1), 'And');
   assert.ok(await page.isVisible('#dishList .dish.done .dcheck.on'));
@@ -238,6 +239,31 @@ async function main() {
   const box = await page.locator('#clock').boundingBox();
   assert.ok(box.y < 200, 'clock row on top in portrait');
   ok('portrait layout');
+
+  // "Næste trin" scrolls to the first step that is not crossed out (fresh example menu)
+  const ctx2 = await browser.newContext({ viewport: { width: 1180, height: 820 }, locale: 'da-DK', timezoneId: 'Europe/Copenhagen', hasTouch: true });
+  const p2 = await ctx2.newPage();
+  p2.on('pageerror', (e) => errors.push(e.message));
+  await p2.clock.install({ time: T0 });
+  await p2.goto(BASE + 'index.html');
+  await p2.clock.runFor(1200);
+  for (let i = 0; i < 9; i++) await p2.locator('#stepList .step:not(.is-done) .st-body').first().click();
+  await p2.$eval('#stepList', (el) => { el.scrollTop = 0; });
+  await p2.click('#nextStepBtn');
+  await p2.waitForTimeout(1000);
+  const pos = await p2.evaluate(() => {
+    const list = document.querySelector('#stepList');
+    const step = list.querySelector('.step:not(.is-done)');
+    const head = step.closest('.dayblock').querySelector('.dayhead');
+    return { top: step.getBoundingClientRect().top - list.getBoundingClientRect().top, head: head.offsetHeight, scrolled: list.scrollTop, flash: step.classList.contains('flash') };
+  });
+  assert.ok(pos.scrolled > 0, 'the list scrolled');
+  assert.ok(Math.abs(pos.top - pos.head) <= 2, `step just below its day heading (${pos.top} px, heading ${pos.head} px)`);
+  assert.ok(pos.flash, 'the step is highlighted');
+  await p2.click('[data-act="edit"]');
+  assert.ok(await p2.isHidden('#nextStepBtn'), 'no Næste trin button in edit mode');
+  await ctx2.close();
+  ok('"Næste trin" scrolls to the first step not crossed out');
 
   assert.deepEqual(errors, []);
   ok('no console errors');

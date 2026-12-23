@@ -219,6 +219,7 @@ function renderSteps() {
   if (lastDay !== null) html += '</div>';
   if (dish && ui.edit) html += `<button type="button" class="addrow" data-act="addStep" data-dish="${dish.id}">${I.plus}Trin</button>`;
   box.innerHTML = html;
+  $('#nextStepBtn').hidden = ui.edit || !box.querySelector('.step:not(.is-done)');
 }
 
 function renderDishes() {
@@ -376,12 +377,17 @@ function live() {
   if (sb.hidden !== S.audioReady()) sb.hidden = S.audioReady();
 }
 
+// Scrolls the step list so the step sits just below its day's sticky heading.
+function scrollToStep(el, smooth = false) {
+  const head = el.closest('.dayblock')?.querySelector('.dayhead');
+  const top = Math.max(0, el.offsetTop - (head ? head.offsetHeight : 0));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#stepList').scrollTo({ top, behavior: smooth && !calm ? 'smooth' : 'auto' });
+}
+
 function scrollToCurrent() {
-  const box = $('#stepList');
   const el = $('#stepList .step.st-now') || $('#stepList .step.st-late') || $('#stepList .step:not(.is-done)');
-  if (!el) return;
-  const head = el.previousElementSibling?.classList.contains('dayhead') ? el.previousElementSibling : null;
-  box.scrollTop = Math.max(0, (head || el).offsetTop - (head ? 0 : 40));
+  if (el) scrollToStep(el);
 }
 
 // ---------- alarms ----------
@@ -994,6 +1000,19 @@ const CLICK = {
     live();
     scrollToCurrent();
     $(`#tabs [data-tab="${ui.tab}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  },
+  // The first step in the list that is not crossed out
+  nextStep() {
+    const el = $('#stepList .step:not(.is-done):not(.edit)');
+    if (!el) {
+      toast('Alle trin er krydset af.');
+      return;
+    }
+    scrollToStep(el, true);
+    el.classList.remove('flash');
+    void el.offsetWidth; // restart the highlight if it is already running
+    el.classList.add('flash');
+    el.addEventListener('animationend', () => el.classList.remove('flash'), { once: true });
   },
   done(el) {
     const r = M.findStep(state.menu, idOf(el));

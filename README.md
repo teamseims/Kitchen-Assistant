@@ -3,7 +3,7 @@
 A kitchen assistant for cooking a full menu on an iPad. The app is in Danish.
 
 - **Ingredienser** (left): the ingredients for each dish. Tick the left box when an ingredient is used; it moves to the bottom of its dish. Tick the right circle when it is bought or you have checked that it is at home.
-- **Steps** (middle): one tab per dish, with the start time and duration of each step. Tap a step to cross it out. The ⏱ button starts a timer for the step.
+- **Steps** (middle): one tab per dish, with the start time and duration of each step. Tap a step to cross it out. The ⏱ button starts a timer for the step. **Næste trin** scrolls to the first step that is not crossed out.
 - **Right column**: a kitchen clock, where a red band on the dial runs from now to the serving time, **Alarmer** (timers, shown as post-it notes), and **Retter**, which ticks a dish off when all its steps are done and all its ingredients used. Finished dishes move to the bottom.
 - **Importér**: recipes from a link, from a Claude chat, or from pasted text.
 
