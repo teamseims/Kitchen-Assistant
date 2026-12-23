@@ -4,7 +4,7 @@ A kitchen assistant for cooking a full menu on an iPad. The app is in Danish.
 
 - **Ingredienser** (left): the ingredients for each dish. Tick the left box when an ingredient is used; it moves to the bottom of its dish. Tick the right circle when it is bought or you have checked that it is at home.
 - **Steps** (middle): one tab per dish, with the start time and duration of each step. Tap a step to cross it out. The ⏱ button starts a timer for the step.
-- **Right column**: a digital clock, **Alarmer** for your own timers, and **Retter**, which ticks a dish off when all its steps are done and all its ingredients used. Finished dishes move to the bottom.
+- **Right column**: a kitchen clock, where a red band on the dial runs from now to the serving time, **Alarmer** (timers, shown as post-it notes), and **Retter**, which ticks a dish off when all its steps are done and all its ingredients used. Finished dishes move to the bottom.
 - **Importér**: recipes from a link, from a Claude chat, or from pasted text.
 
 Open the app: **https://teamseims.github.io/Kitchen-Assistant/**
@@ -30,7 +30,7 @@ Hold the iPad in landscape. Portrait works too, with the panes stacked.
 ## Limits
 
 - Alarms and step reminders only sound while the app is open on the screen. An alarm that runs out while the iPad is locked shows as run out, with the time, when you open the app again.
-- The menu is stored in Safari's storage for this site, on this iPad only. Clearing Safari's website data deletes it. Keep a copy with **⋯**, then **Kopiér menuen som backup**, and save the text in Notes. Paste it back under **Importér**, tab **Fra Claude eller tekst**.
+- The menu is saved on this iPad only. The home-screen app keeps its own storage, separate from Safari, so set up the menu in the app you will cook from. Keep a copy with **⋯**, then **Kopiér menuen som backup**, and save the text in Notes. Paste it back under **Importér**, tab **Fra Claude eller tekst**.
 - After an app update, the iPad shows the new version the second time the app is opened.
 
 ## Importing recipes
@@ -54,7 +54,7 @@ Durations a recipe does not state are guesses, shown with ~. Change them under *
 
 Everything above works without this. With it, the import service sends pages without recipe data, and text you paste, to Claude, which returns the dishes with planned start times (the **Lad Claude tolke teksten** button).
 
-1. Create an account at [console.anthropic.com](https://console.anthropic.com) and add credit under Billing. You can set a monthly spend limit there.
+1. Create an account in the Claude Console at [platform.claude.com](https://platform.claude.com) and add credit under Billing (at least 5 US dollars, paid in advance). You can set a monthly spend limit there.
 2. Create an API key in the Console (Settings, API keys). Copy it; it is shown once.
 3. Make an app key: a long random password of at least 30 characters, for example from your password manager. It stops others who find the service address from spending your credit.
 4. In the [Supabase dashboard](https://supabase.com/dashboard), open the project **Kitchen Assistant**, then Edge Functions, Secrets, and add:
@@ -65,7 +65,7 @@ Everything above works without this. With it, the import service sends pages wit
 5. On the iPad: **⋯**, then type the app key in **App-nøgle**.
 6. The text above the field should say "Claude er klar." If it says the app key is missing or wrong, check `APP_KEY` and what you typed. If it says Claude is not set up, check that all three secrets are saved, wait a minute, and open the page again.
 
-Anthropic charges per use. With the most capable model at low effort, one recipe page costs roughly 5 to 10 US cents and a whole menu in one go roughly 20 to 30 cents. These are estimates; the Console shows the actual use.
+Anthropic charges per use, by the amount of text read and written, and the price depends on the model. With a model priced at 4 US dollars per million tokens read and 20 per million written, at low effort, one recipe page costs roughly 5 to 10 US cents and a whole menu in one go roughly 20 to 30 cents. Smaller models cost less. These are estimates; the Console shows the actual use.
 
 ## For developers
 
@@ -75,14 +75,16 @@ Anthropic charges per use. With the most capable model at low effort, one recipe
 - Import service tests: `deno test --allow-net --allow-env supabase/functions/recipe-import/`
 - The import service is a Supabase Edge Function in `supabase/functions/recipe-import`. Deploy it with `supabase functions deploy recipe-import --no-verify-jwt`. Its address is in `js/config.js`.
 - `sw.js` caches the app for offline use. Add new files to its list and change `VERSION` when files are added or renamed.
+- The look is `css/kogebog.css`, a layer on top of the layout in `css/app.css`. Without its line in `index.html` the app has its earlier plain look, with an LCD clock.
 
 | Path | Contents |
 | --- | --- |
 | `index.html`, `css/app.css` | Layout |
+| `css/kogebog.css`, `fonts/` | The cookbook look; EB Garamond and Caveat, under the SIL Open Font License (`fonts/OFL-*.txt`) |
 | `js/app.js` | Screens, events, alarms and import dialogs |
 | `js/model.js` | Menu data, timing and saving |
 | `js/parse.js` | Import: Claude JSON, schema.org recipes and plain text |
-| `js/clock.js`, `js/sound.js` | The LCD clock; sound, speech and keeping the screen on |
+| `js/clock.js`, `js/sound.js` | The clock dial and the LCD clock; sound, speech and keeping the screen on |
 | `js/sample.js`, `js/instruction.js`, `js/config.js` | Example menu, the Claude instruction, service address |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Offline use and the home-screen app |
 | `supabase/functions/recipe-import/` | The import service and its tests |

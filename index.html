@@ -9,12 +9,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Køkken">
-<meta name="theme-color" content="#e7e3da" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#d6c9ae">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/kogebog.css">
 </head>
 <body>
 <div id="app">
@@ -54,6 +54,10 @@
     <div class="lcd">
       <div class="lcd-top"><span id="lcdDate"></span><span id="lcdAlm">ALARM</span></div>
       <div id="lcdDigits"></div>
+    </div>
+    <div class="kclock">
+      <div id="dial" class="dial"></div>
+      <div class="kc-text"><div id="kcTime" class="kc-time"></div><div id="kcDate" class="kc-date"></div></div>
     </div>
     <div id="serveInfo"></div>
   </section>

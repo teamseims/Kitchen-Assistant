@@ -370,6 +370,7 @@ h1, h2, h3, p { margin: 0; }
 .lcd-svg .off { fill: rgba(27, 36, 22, 0.07); }
 #serveInfo { font-size: 14.5px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; padding: 0 4px; color: #d9d6cf; }
 #serveInfo b { color: #fff; }
+.kclock { display: none; } /* the dial belongs to the cookbook style in kogebog.css */
 
 /* ---------- alarms ---------- */
 .alarm {

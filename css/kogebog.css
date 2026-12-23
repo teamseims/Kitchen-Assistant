@@ -1,0 +1,399 @@
+/* Cookbook style: an old cookbook printed in two colours, lying open on the table. Loaded after
+   app.css, which holds the layout. Fonts: EB Garamond and Caveat, under the SIL Open Font License
+   (fonts/OFL-*.txt). */
+
+@font-face { font-family: "EB Garamond"; src: url(../fonts/eb-garamond-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url(../fonts/eb-garamond-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url(../fonts/eb-garamond-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url(../fonts/eb-garamond-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url(../fonts/eb-garamond-latin-600-italic.woff2) format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url(../fonts/eb-garamond-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url(../fonts/caveat-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url(../fonts/caveat-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* Light only. Coming later than app.css, these values also replace its dark-mode colours. */
+:root {
+  color-scheme: light;
+  --bg: #d6c9ae;
+  --panel: #faf3e3;
+  --panel-2: #f2e8d2;
+  --ink: #2b2118;
+  --muted: #7d6c58;
+  --line: #e6d9bf;
+  --accent: #a3271b;
+  --ok: #4f6d30;
+  --now: #f7dd7a;
+  --btn: #2b2118;
+  --btn-ink: #faf3e3;
+  --edge: #d3c19c;
+  --shadow: none;
+  --r: 4px;
+  --note-ink: #2a2620;
+  --serif: "EB Garamond", "Iowan Old Style", Georgia, serif;
+  --hand: "Caveat", "Bradley Hand", "Noteworthy", cursive;
+  --paper: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .30  0 0 0 0 .16  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+body {
+  font-family: var(--serif);
+  font-size: 18px;
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(92, 64, 32, 0.06) 0 1px, transparent 1px 4px);
+}
+
+/* ---------- pages ---------- */
+.pane {
+  background-color: var(--panel);
+  background-image: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  box-shadow: 0 1px 1px rgba(70, 45, 20, 0.08), 0 8px 22px rgba(70, 45, 20, 0.16);
+}
+/* Ingredients and steps make one open spread with a gutter between them */
+#ing {
+  margin-right: -10px;
+  border-right: 0;
+  border-radius: 6px 0 0 6px;
+  box-shadow: inset -26px 0 26px -22px rgba(90, 60, 25, 0.38), 0 8px 22px rgba(70, 45, 20, 0.16);
+}
+#steps {
+  border-radius: 0 6px 6px 0;
+  border-left: 1px solid #cdb994;
+  box-shadow: inset 26px 0 26px -22px rgba(90, 60, 25, 0.38), 0 8px 22px rgba(70, 45, 20, 0.16);
+}
+
+.pane-head { padding: 16px 18px 8px; }
+.pane-head h2 {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.pane-head.sub { border-bottom: 3px double rgba(163, 39, 27, 0.4); margin: 0 14px; padding: 10px 4px 6px; }
+.pane-head.sub h2 { font-size: 14px; color: var(--accent); font-weight: 600; }
+.pane-head.sub .muted { font-style: italic; }
+.muted { font-size: 15px; }
+.empty { font-style: italic; font-size: 17px; }
+
+/* ---------- top bar ---------- */
+#menuTitle { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 36px; letter-spacing: 0; }
+#titleInput { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 26px; border-radius: 4px; border-color: var(--edge); background: #fffdf6; }
+.tag {
+  background: transparent;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  border-radius: 3px;
+  font-family: var(--serif);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 11px;
+  padding: 2px 7px;
+  transform: rotate(-5deg);
+  opacity: 0.85;
+}
+.chip, .btn {
+  font-family: var(--serif);
+  font-size: 18px;
+  border-radius: 4px;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  background-image: var(--paper);
+  box-shadow: 0 1px 2px rgba(70, 45, 20, 0.12);
+}
+.chip .lbl { font-style: italic; }
+.btn { font-weight: 600; }
+.btn.warn { background: var(--accent); color: #fbf1e0; border-color: #7d1b12; }
+.btn.small { font-size: 16px; }
+
+/* Index links in place of the segmented control */
+.seg { background: transparent; padding: 0; gap: 12px; }
+.seg button { font-family: var(--serif); font-style: italic; font-size: 17px; font-weight: 500; padding: 2px 1px; border-radius: 0; color: var(--muted); }
+.seg button.on { background: transparent; box-shadow: none; color: var(--ink); border-bottom: 1.5px solid var(--accent); }
+.colhead { font-style: italic; font-weight: 500; font-size: 15px; padding: 0 18px 4px; }
+
+/* ---------- ingredients ---------- */
+.grp {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 22px;
+  padding: 14px 10px 4px;
+}
+.grp .dot { width: 8px; height: 8px; background: color-mix(in oklab, var(--c) 60%, #6b4a2b); }
+.grp .gcount { font-style: normal; font-size: 15px; font-weight: 500; }
+.ing { border-top: 1px solid var(--line); min-height: 44px; }
+.itxt { font-size: 18.5px; }
+.itxt .q { font-weight: 600; }
+.itxt small { font-style: italic; font-size: 15px; }
+.ing.used .itxt { color: #9b8a75; text-decoration-color: rgba(163, 39, 27, 0.75); text-decoration-thickness: 1.6px; }
+
+/* Pen-drawn boxes and ticks */
+.cb::before {
+  width: 23px;
+  height: 23px;
+  border: 1.6px solid #6f5c47;
+  border-radius: 3px 6px 4px 7px;
+  background: transparent;
+  transform: rotate(-2deg);
+}
+.cb-bought::before { border-radius: 52% 47% 50% 46%; transform: rotate(5deg); }
+.cb .ic { width: 24px; height: 24px; stroke-width: 2.6; }
+.cb.on::before { background: transparent; border-color: #6f5c47; }
+.cb.on .ic { transform: translate(2px, -4px) rotate(-6deg); }
+.cb-used.on .ic { color: var(--accent); }
+.cb-bought.on::before { background: transparent; border-color: var(--ok); }
+.cb-bought.on .ic { color: var(--ok); }
+
+/* ---------- index tabs on the page edge ---------- */
+.tabs { padding: 12px 14px 0; gap: 3px; border-bottom: 1px solid var(--edge); }
+.tab {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--muted);
+  background: #efe3c8;
+  border: 1px solid var(--edge);
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  min-height: 40px;
+  margin-bottom: -1px;
+  box-shadow: inset 0 3px 0 color-mix(in oklab, var(--c) 65%, #6b4a2b);
+}
+.tab.on, .tab[data-tab="alle"].on { background: var(--panel); color: var(--ink); border-color: var(--edge); }
+.tab[data-tab="alle"] { box-shadow: inset 0 3px 0 var(--accent); }
+.tab.add { border-style: dashed; border-bottom: 0; box-shadow: none; background: transparent; }
+
+/* ---------- steps ---------- */
+.dayhead {
+  background: var(--panel) var(--paper);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--accent);
+  border-bottom: 1px solid rgba(163, 39, 27, 0.3);
+}
+.step { border-left: 0; border-radius: 0; border-bottom: 1px dotted #ccb894; grid-template-columns: 70px minmax(0, 1fr) auto 58px; }
+.st-time b { font-family: var(--serif); font-size: 22px; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+.st-time small { font-style: italic; font-size: 15px; font-weight: 500; }
+.st-dish { font-style: italic; font-weight: 600; font-size: 15px; color: color-mix(in oklab, var(--c) 62%, #5a3e22); }
+.st-dish::before { width: 6px; height: 6px; background: color-mix(in oklab, var(--c) 62%, #5a3e22); }
+.st-text { font-size: 19.5px; line-height: 1.34; }
+.st-dur { font-style: italic; font-size: 16px; font-weight: 500; }
+.st-timer { background: transparent; border: 1.4px solid #bda97f; border-radius: 50%; justify-self: center; }
+.step.has-timer .st-timer { border-color: var(--accent); color: var(--accent); border-radius: 24px; width: 58px; }
+.st-cd { font-family: var(--serif); font-size: 13px; }
+.step.is-done .st-text { color: #9b8a75; text-decoration-color: rgba(163, 39, 27, 0.8); text-decoration-thickness: 2px; }
+/* The steps due now are marked with a highlighter */
+.step.st-now { background: transparent; border-left: 0; }
+.step.st-now .st-text {
+  display: inline;
+  padding: 1px 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: linear-gradient(100deg, rgba(247, 214, 92, 0) 0.6%, rgba(247, 214, 92, 0.75) 2%, rgba(247, 222, 120, 0.55) 50%, rgba(247, 214, 92, 0.7) 97%, rgba(247, 214, 92, 0) 99.5%);
+}
+.step.st-now .st-time small { color: var(--accent); font-weight: 600; }
+.step.st-now .st-dish { display: flex; width: fit-content; }
+.step.edit { border-left: 3px solid var(--c); padding-left: 8px; }
+
+/* ---------- kitchen clock: dial, time in type, serving time ---------- */
+#clock .lcd { display: none; }
+.kclock { display: contents; }
+#clock {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "dial time" "dial serve";
+  align-content: center;
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 5px;
+  padding: 14px 16px 14px 14px;
+  background-color: var(--panel);
+  background-image: var(--paper);
+  border-color: var(--edge);
+  color: var(--ink);
+}
+.dial { grid-area: dial; width: 136px; height: 136px; }
+.dial-svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 3px 4px rgba(70, 45, 20, 0.28)); }
+.dial-svg .face { fill: url(#kcFace); stroke: var(--ink); stroke-width: 4; }
+.dial-svg .tk-h { stroke: var(--ink); stroke-width: 2.8; }
+.dial-svg .tk-m { stroke: var(--ink); stroke-width: 1; opacity: 0.55; }
+.dial-svg .nums text { font-family: var(--serif); font-size: 19px; font-weight: 600; fill: var(--ink); text-anchor: middle; font-variant-numeric: lining-nums; }
+.dial-svg .serve-band { fill: none; stroke: var(--accent); stroke-width: 6; opacity: 0.5; }
+.dial-svg .serve-dot { fill: var(--accent); stroke: #fffdf8; stroke-width: 1.5; }
+.dial-svg .hh, .dial-svg .mh, .dial-svg .cap { fill: var(--ink); }
+.dial-svg .sh line { stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; }
+.dial-svg .sh circle, .dial-svg .pin { fill: var(--accent); }
+.kc-text { grid-area: time; align-self: end; }
+.kc-time { font-weight: 600; font-size: 54px; line-height: 0.9; font-variant-numeric: lining-nums tabular-nums; }
+.kc-date { font-style: italic; font-size: 17px; color: var(--muted); margin-top: 4px; }
+.kc-date::first-letter { text-transform: uppercase; }
+#serveInfo {
+  grid-area: serve;
+  align-self: start;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 6px 0 0;
+  border-top: 1px solid rgba(163, 39, 27, 0.35);
+  font-size: 17px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+#serveInfo b { color: var(--ink); font-weight: 600; }
+#serveInfo span + span { font-style: italic; color: var(--accent); }
+
+/* ---------- alarms as post-it notes stuck on the page ---------- */
+#alarmList { padding: 4px 14px 16px; }
+.alarm,
+.alarm.ring {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "label label label"
+    "cd cd at"
+    "bar bar bar"
+    "b1 b2 stop";
+  column-gap: 8px;
+  margin: 8px 2px 14px;
+  padding: 14px 14px 12px;
+  border: 0;
+  border-radius: 2px 2px 4px 4px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 30px),
+    linear-gradient(172deg, rgba(0, 0, 0, 0) 72%, rgba(90, 70, 0, 0.09)),
+    var(--note, #fbe98f);
+  box-shadow: 0 1px 1px rgba(60, 40, 10, 0.12), 0 12px 14px -12px rgba(60, 40, 10, 0.6), 0 3px 8px rgba(60, 40, 10, 0.08);
+  transform: rotate(var(--tilt, -1deg));
+  color: var(--note-ink);
+  font-family: var(--hand);
+}
+.alarm.note1 { --note: #f8c8d0; }
+.alarm.note2 { --note: #cfe4f0; }
+.alarm.note3 { --note: #d9ecb2; }
+.al-top, .al-btns { display: contents; }
+.al-label {
+  grid-area: label;
+  font-family: var(--hand);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.02;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.al-cd { grid-area: cd; align-self: end; margin-top: 4px; font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: 0; color: var(--accent); }
+.al-at { grid-area: at; align-self: end; justify-self: end; text-align: right; padding-bottom: 6px; font-size: 19px; line-height: 1; color: rgba(42, 38, 32, 0.75); }
+.al-bar { grid-area: bar; height: 4px; margin: 6px 0 10px; border-radius: 2px; background: rgba(42, 38, 32, 0.12); }
+.al-bar i { background: rgba(42, 38, 32, 0.62); }
+.al-btns button {
+  min-height: 42px;
+  padding: 0 4px;
+  border: 1.6px solid rgba(42, 38, 32, 0.5);
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  background: rgba(255, 255, 255, 0.32);
+  font-family: var(--hand);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--note-ink);
+}
+.al-btns [data-min="1"] { grid-area: b1; }
+.al-btns [data-min="5"] { grid-area: b2; }
+.al-btns .al-stop { grid-area: stop; }
+/* A note that has run out turns red and shakes (no shaking with Reduce Motion: see app.css) */
+.alarm.ring { --note: #ffb4a6; animation: wiggle 0.9s ease-in-out infinite; }
+.alarm.ring .al-at { color: #7d1b12; }
+.alarm.ring .al-bar { background: rgba(42, 38, 32, 0.12); }
+.alarm.ring .al-bar i { background: var(--accent); }
+.alarm.ring .al-stop { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+@keyframes wiggle {
+  0%, 100% { transform: rotate(var(--tilt, -1deg)); }
+  25% { transform: rotate(calc(var(--tilt, -1deg) - 2.5deg)); }
+  75% { transform: rotate(calc(var(--tilt, -1deg) + 2.5deg)); }
+}
+/* "Ny" is a fresh pad of notes */
+#alarms .pane-head .btn {
+  min-height: 44px;
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: 2px;
+  background: #fbe98f;
+  box-shadow: 1px 1px 0 #ecd472, 2px 2px 0 #e0c762, 3px 3px 0 #d3b955, 0 8px 10px -6px rgba(60, 40, 10, 0.45);
+  transform: rotate(-2deg);
+  font-family: var(--hand);
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--note-ink);
+}
+
+/* ---------- dishes as a table of contents ---------- */
+.dish { border-bottom: 0; grid-template-columns: 34px minmax(0, 1fr) 34px; padding: 6px 4px; }
+.dish .dot { display: none; }
+.dish .dn { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 19px; color: var(--accent); }
+.dname { font-family: var(--serif); font-weight: 600; font-size: 19px; }
+.dname small { font-style: italic; font-weight: 400; font-size: 15px; }
+.dcheck { border: 1.6px solid #6f5c47; border-radius: 52% 47% 50% 46%; background: transparent; color: var(--accent); }
+.dcheck.on { background: transparent; border-color: var(--accent); }
+
+/* ---------- ringing banner, messages and dialogs ---------- */
+#ringBanner { border-radius: 6px; }
+.rb-text { font-size: 22px; font-weight: 600; }
+.rb-text small { font-style: italic; font-size: 16px; font-weight: 500; }
+.rb-item button { border-radius: 4px; background: #faf3e3; font-size: 18px; }
+.rb-item button.rb-stop { background: var(--ink); color: #faf3e3; }
+.toast { background: var(--ink); color: #faf3e3; border-radius: 4px; }
+.toast .t-text { font-size: 18px; }
+.toast .t-text b { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.toast button { border-radius: 4px; background: #faf3e3; color: var(--ink); font-size: 17px; }
+.toast button.ghost { background: transparent; color: #faf3e3; }
+
+dialog {
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--panel) var(--paper);
+  box-shadow: 0 2px 3px rgba(70, 45, 20, 0.15), 0 24px 60px rgba(40, 25, 10, 0.45);
+}
+dialog::backdrop { background: rgba(43, 33, 24, 0.45); }
+.sheet > header h2 { font-style: italic; font-weight: 600; font-size: 28px; }
+.sheet-body h3 { font-size: 14px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.fld { font-size: 17px; }
+.fld input, .fld textarea, .fld select,
+.se-top select, .se-top input, .step.edit textarea, .dish-edit input, .ing.edit input {
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: #fffdf6;
+}
+.hint { font-size: 16px; }
+.msg { border-radius: 4px; }
+.msg.err { background: #f6dcd5; color: #7d1b12; }
+.chips button { border-radius: 4px; border-color: var(--edge); background: #fffdf6; font-family: var(--serif); font-size: 18px; font-weight: 600; }
+.pv-dish { border-radius: 4px; }
+.addrow { border-radius: 4px; border-color: #c2ae86; font-style: italic; }
+.sw input { accent-color: var(--accent); }
+
+/* ---------- other layouts ---------- */
+/* Narrower screens: a smaller title and buttons so the top bar fits */
+@media (max-width: 900px) {
+  #menuTitle { font-size: 28px; }
+  .chip, .btn { font-size: 16px; }
+  .chip, .bar-actions .btn:not(.icon) { padding: 0 12px; }
+}
+@media (orientation: portrait) and (min-width: 700px) {
+  #clock { column-gap: 12px; padding: 12px; }
+  .dial { width: 108px; height: 108px; }
+  .kc-time { font-size: 42px; }
+  .kc-date, #serveInfo { font-size: 15px; }
+}
+/* Phones: the panes stack, so the book spread is undone */
+@media (max-width: 699px) {
+  #ing { margin-right: 0; border-right: 1px solid var(--edge); border-radius: 6px; box-shadow: 0 8px 22px rgba(70, 45, 20, 0.16); }
+  #steps { border-left: 1px solid var(--edge); border-radius: 6px; box-shadow: 0 8px 22px rgba(70, 45, 20, 0.16); }
+}

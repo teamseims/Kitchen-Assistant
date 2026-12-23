@@ -3,7 +3,7 @@
 import { esc, hhmm, dateLabel, longDateLabel, fmtDur, fmtCountdown, dayDiff, dayWord, DAYS, toDateStr, parseLocal } from './util.js';
 import * as M from './model.js';
 import * as P from './parse.js';
-import { lcdSvg } from './clock.js';
+import { lcdSvg, dialSvg } from './clock.js';
 import * as S from './sound.js';
 import { CLAUDE_INSTRUCTION } from './instruction.js';
 import { IMPORT_ENDPOINT, APP_VERSION } from './config.js';
@@ -238,21 +238,29 @@ function renderDishes() {
     : `<p class="empty">Ingen retter endnu.</p>`;
 }
 
+// Each alarm keeps the same note colour and tilt (used by the post-it style) for as long as it exists.
+function noteLook(id) {
+  let h = 0;
+  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return { note: h % 4, tilt: (((h >>> 3) % 7) - 3) * 0.45 };
+}
+
 function renderAlarms() {
   const now = Date.now();
   const list = [...state.alarms].sort((a, b) => a.endsAt - b.endsAt);
   $('#alarmList').innerHTML = list.length
     ? list
-        .map(
-          (a) => `<div class="alarm ${a.endsAt <= now ? 'ring' : ''}" data-id="${a.id}">
+        .map((a) => {
+          const look = noteLook(a.id);
+          return `<div class="alarm note${look.note} ${a.endsAt <= now ? 'ring' : ''}" style="--tilt:${look.tilt.toFixed(2)}deg" data-id="${a.id}">
       <div class="al-top"><b class="al-label">${esc(a.label)}</b><span class="al-cd"></span></div>
       <div class="al-bar"><i></i></div>
       <div class="al-btns"><span class="al-at">kl. ${hhmm(new Date(a.endsAt))}</span>
         <button type="button" data-act="snooze" data-min="1">+1 min</button>
         <button type="button" data-act="snooze" data-min="5">+5 min</button>
         <button type="button" class="al-stop" data-act="stopAlarm"></button></div>
-    </div>`,
-        )
+    </div>`;
+        })
         .join('')
     : `<p class="empty">Ingen alarmer. Tryk på ${I.timer} ved et trin for at starte en timer med trinnets tid, eller på Ny.</p>`;
   updateAlarmCountdowns(now);
@@ -316,6 +324,11 @@ function renderClock(force) {
   $('#lcdDate').textContent = `${DAYS[now.getDay()].toUpperCase()} ${now.getDate()}.${now.getMonth() + 1}`;
   $('#lcdAlm').classList.toggle('on', state.alarms.length > 0);
   const sd = M.serveDate(state.menu);
+  $('#dial').innerHTML = dialSvg(now, sd);
+  const time = hhmm(now);
+  if ($('#kcTime').textContent !== time) $('#kcTime').textContent = time;
+  const day = longDateLabel(now);
+  if ($('#kcDate').textContent !== day) $('#kcDate').textContent = day;
   const sameDay = dayDiff(sd, now) === 0;
   $('#serveInfo').innerHTML = `<span>Servering <b>kl. ${hhmm(sd)}</b>${sameDay ? '' : ` ${esc(dateLabel(sd))}`}</span><span>${esc(relText(sd - now))}</span>`;
 }
